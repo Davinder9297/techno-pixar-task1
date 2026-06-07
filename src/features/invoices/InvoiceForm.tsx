@@ -38,55 +38,113 @@ const InvoiceItemRow = memo(({
   onRemove: (id: string) => void;
 }) => {
   return (
-    <tr className="hover:bg-primary-50/20 transition-all duration-200">
-      <td className="px-4 py-2">
-        <input
-          value={item.description}
-          onChange={(e) => onItemChange(item.id, 'description', e.target.value)}
-          placeholder="Description"
-          className="w-full bg-transparent border-none focus:ring-0 text-slate-900 font-semibold text-xs tracking-tight placeholder:text-slate-200"
-          required
-        />
-      </td>
-      <td className="px-4 py-2">
-        <input
-          type="number"
-          min="1"
-          value={item.quantity === 0 ? '' : item.quantity}
-          onChange={(e) => onItemChange(item.id, 'quantity', e.target.value === '' ? 0 : Number(e.target.value))}
-          onFocus={(e) => e.target.select()}
-          className="w-full text-center bg-white border border-slate-100 rounded-md py-1 text-xs font-bold focus:border-primary-500 focus:ring-0"
-          required
-        />
-      </td>
-      <td className="px-4 py-2">
-        <div className="relative group/input">
-          <span className="absolute left-2 top-1/2 -translate-y-1/2 text-slate-300 font-bold text-xs">$</span>
+    <>
+      {/* Desktop Row */}
+      <tr className="hidden sm:table-row hover:bg-primary-50/20 transition-all duration-200">
+        <td className="px-4 py-2">
           <input
-            type="number"
-            min="0"
-            step="0.01"
-            value={item.unitPrice === 0 ? '' : item.unitPrice}
-            onChange={(e) => onItemChange(item.id, 'unitPrice', e.target.value === '' ? 0 : Number(e.target.value))}
-            onFocus={(e) => e.target.select()}
-            className="w-full pl-5 bg-white border border-slate-100 rounded-md py-1 text-xs font-bold focus:border-primary-500 focus:ring-0"
+            value={item.description}
+            onChange={(e) => onItemChange(item.id, 'description', e.target.value)}
+            placeholder="Description"
+            className="w-full bg-transparent border-none focus:ring-0 text-slate-900 font-semibold text-xs tracking-tight placeholder:text-slate-200"
             required
           />
+        </td>
+        <td className="px-4 py-2">
+          <input
+            type="number"
+            min="1"
+            value={item.quantity === 0 ? '' : item.quantity}
+            onChange={(e) => onItemChange(item.id, 'quantity', e.target.value === '' ? 0 : Number(e.target.value))}
+            onFocus={(e) => e.target.select()}
+            className="w-full text-center bg-white border border-slate-100 rounded-md py-1 text-xs font-bold focus:border-primary-500 focus:ring-0"
+            required
+          />
+        </td>
+        <td className="px-4 py-2">
+          <div className="relative group/input">
+            <span className="absolute left-2 top-1/2 -translate-y-1/2 text-slate-300 font-bold text-xs">$</span>
+            <input
+              type="number"
+              min="0"
+              step="0.01"
+              value={item.unitPrice === 0 ? '' : item.unitPrice}
+              onChange={(e) => onItemChange(item.id, 'unitPrice', e.target.value === '' ? 0 : Number(e.target.value))}
+              onFocus={(e) => e.target.select()}
+              className="w-full pl-5 bg-white border border-slate-100 rounded-md py-1 text-xs font-bold focus:border-primary-500 focus:ring-0"
+              required
+            />
+          </div>
+        </td>
+        <td className="px-4 py-2 text-right">
+          <span className="font-bold text-slate-900 text-sm tracking-tighter">${item.total.toFixed(3)}</span>
+        </td>
+        <td className="px-4 py-2 text-right">
+          <button
+            type="button"
+            onClick={() => onRemove(item.id)}
+            className="text-slate-200 hover:text-accent-600 transition-all p-1.5 rounded-lg hover:bg-accent-50"
+          >
+            <Trash2 className="h-4 w-4 stroke-[2px]" />
+          </button>
+        </td>
+      </tr>
+
+      {/* Mobile Card */}
+      <div className="sm:hidden bg-white border border-slate-100 rounded-xl p-4 space-y-3 shadow-sm">
+        <div className="flex justify-between items-start gap-2">
+          <div className="flex-1">
+            <label className="text-[9px] font-bold text-slate-400 uppercase tracking-widest block mb-1">Description</label>
+            <input
+              value={item.description}
+              onChange={(e) => onItemChange(item.id, 'description', e.target.value)}
+              placeholder="What are you billing for?"
+              className="w-full bg-slate-50 border border-slate-100 rounded-lg px-3 py-2 text-xs font-semibold focus:border-primary-500 outline-none"
+              required
+            />
+          </div>
+          <button
+            type="button"
+            onClick={() => onRemove(item.id)}
+            className="mt-5 text-accent-500 p-2 rounded-lg bg-accent-50"
+          >
+            <Trash2 className="h-4 w-4" />
+          </button>
         </div>
-      </td>
-      <td className="px-4 py-2 text-right">
-        <span className="font-bold text-slate-900 text-sm tracking-tighter">${item.total.toFixed(3)}</span>
-      </td>
-      <td className="px-4 py-2 text-right">
-        <button
-          type="button"
-          onClick={() => onRemove(item.id)}
-          className="text-slate-200 hover:text-accent-600 transition-all p-1.5 rounded-lg hover:bg-accent-50"
-        >
-          <Trash2 className="h-4 w-4 stroke-[2px]" />
-        </button>
-      </td>
-    </tr>
+        <div className="grid grid-cols-3 gap-3">
+          <div>
+            <label className="text-[9px] font-bold text-slate-400 uppercase tracking-widest block mb-1">Qty</label>
+            <input
+              type="number"
+              min="1"
+              value={item.quantity === 0 ? '' : item.quantity}
+              onChange={(e) => onItemChange(item.id, 'quantity', e.target.value === '' ? 0 : Number(e.target.value))}
+              className="w-full bg-slate-50 border border-slate-100 rounded-lg px-2 py-2 text-xs font-bold text-center"
+              required
+            />
+          </div>
+          <div>
+            <label className="text-[9px] font-bold text-slate-400 uppercase tracking-widest block mb-1">Price</label>
+            <div className="relative">
+              <span className="absolute left-2 top-1/2 -translate-y-1/2 text-slate-400 text-[10px]">$</span>
+              <input
+                type="number"
+                min="0"
+                step="0.01"
+                value={item.unitPrice === 0 ? '' : item.unitPrice}
+                onChange={(e) => onItemChange(item.id, 'unitPrice', e.target.value === '' ? 0 : Number(e.target.value))}
+                className="w-full bg-slate-50 border border-slate-100 rounded-lg pl-5 pr-2 py-2 text-xs font-bold"
+                required
+              />
+            </div>
+          </div>
+          <div className="text-right">
+            <label className="text-[9px] font-bold text-slate-400 uppercase tracking-widest block mb-1">Total</label>
+            <div className="py-2 font-black text-slate-900 text-xs">${item.total.toFixed(2)}</div>
+          </div>
+        </div>
+      </div>
+    </>
   );
 });
 
@@ -258,39 +316,58 @@ export const InvoiceForm: React.FC<InvoiceFormProps> = ({ initialData, onClose }
       </div>
 
       {/* Items Table */}
-      <div className="space-y-3">
+      <div className="space-y-4">
         <div className="flex items-center justify-between px-1">
-          <div>
-            <h3 className="text-sm font-bold text-slate-900 uppercase tracking-tight">Services</h3>
-          </div>
-          <Button type="button" variant="outline" size="sm" onClick={addItem} className="rounded-lg h-8 px-3 border-primary-600 text-primary-600 hover:bg-primary-600 hover:text-white transition-all font-bold uppercase tracking-widest text-[8px]">
-            <Plus className="mr-1 h-3 w-3 stroke-[3px]" /> Add Item
+          <h3 className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">Billing Items</h3>
+          <Button 
+            type="button" 
+            variant="ghost" 
+            size="sm" 
+            onClick={addItem}
+            className="text-primary-600 hover:bg-primary-50 rounded-lg text-[9px] font-bold uppercase tracking-widest px-3 h-8"
+          >
+            <Plus className="mr-1 h-3.5 w-3.5" /> Add Item
           </Button>
         </div>
+        
+        <div className="overflow-hidden border border-slate-100 rounded-xl sm:rounded-2xl bg-white shadow-sm">
+          <table className="w-full text-left hidden sm:table">
+            <thead>
+              <tr className="bg-slate-50/50 border-b border-slate-100">
+                <th className="px-4 py-3 text-[9px] font-bold text-slate-400 uppercase tracking-widest">Description</th>
+                <th className="px-4 py-3 text-[9px] font-bold text-slate-400 uppercase tracking-widest text-center w-24">Qty</th>
+                <th className="px-4 py-3 text-[9px] font-bold text-slate-400 uppercase tracking-widest w-32">Price</th>
+                <th className="px-4 py-3 text-[9px] font-bold text-slate-400 uppercase tracking-widest text-right w-32">Total</th>
+                <th className="px-4 py-3 text-[9px] font-bold text-slate-400 uppercase tracking-widest text-right w-16"></th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-50">
+              {formData.items.map((item) => (
+                <InvoiceItemRow
+                  key={item.id}
+                  item={item}
+                  onItemChange={handleItemChange}
+                  onRemove={removeItem}
+                />
+              ))}
+            </tbody>
+          </table>
 
-        <div className="overflow-x-auto rounded-xl border border-slate-100 shadow-sm bg-white">
-          <div className="min-w-[600px]">
-            <table className="w-full text-left">
-              <thead className="bg-slate-50/80 border-b border-slate-100">
-                <tr>
-                  <th className="px-4 py-2 text-[8px] font-bold text-slate-400 uppercase tracking-widest">Description</th>
-                  <th className="px-4 py-2 w-20 text-center text-[8px] font-bold text-slate-400 uppercase tracking-widest">Qty</th>
-                  <th className="px-4 py-2 w-32 text-[8px] font-bold text-slate-400 uppercase tracking-widest">Rate</th>
-                  <th className="px-4 py-2 w-32 text-right text-[8px] font-bold text-slate-400 uppercase tracking-widest">Subtotal</th>
-                  <th className="px-4 py-2 w-12"></th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-50">
-                {formData.items.map((item) => (
-                  <InvoiceItemRow
-                    key={item.id}
-                    item={item}
-                    onItemChange={handleItemChange}
-                    onRemove={removeItem}
-                  />
-                ))}
-              </tbody>
-            </table>
+          {/* Mobile Items List */}
+          <div className="sm:hidden p-3 space-y-3 bg-slate-50/30">
+            {formData.items.map((item) => (
+              <InvoiceItemRow
+                key={item.id}
+                item={item}
+                onItemChange={handleItemChange}
+                onRemove={removeItem}
+              />
+            ))}
+            {formData.items.length === 0 && (
+              <div className="text-center py-8">
+                <p className="text-slate-400 text-xs italic">No items added yet</p>
+              </div>
+            )}
           </div>
         </div>
       </div>
@@ -368,11 +445,20 @@ export const InvoiceForm: React.FC<InvoiceFormProps> = ({ initialData, onClose }
         </div>
       </div>
 
-      <div className="flex justify-end gap-3 pt-6 border-t border-slate-100">
-        <Button type="button" variant="ghost" onClick={onClose} className="rounded-lg font-bold uppercase tracking-widest text-[8px] h-10 px-6 hover:bg-slate-100">
+      <div className="flex flex-col sm:flex-row justify-end gap-3 pt-6 border-t border-slate-100">
+        <Button 
+          type="button" 
+          variant="ghost" 
+          onClick={onClose} 
+          className="order-2 sm:order-1 rounded-lg font-bold uppercase tracking-widest text-[8px] h-10 px-6 hover:bg-slate-100 w-full sm:w-auto"
+        >
           Cancel
         </Button>
-        <Button type="submit" size="sm" className="rounded-lg font-bold uppercase tracking-widest text-[9px] h-10 px-10 bg-primary-600 hover:bg-primary-700 shadow-md">
+        <Button 
+          type="submit" 
+          size="sm" 
+          className="order-1 sm:order-2 rounded-lg font-bold uppercase tracking-widest text-[9px] h-10 px-10 bg-primary-600 hover:bg-primary-700 shadow-md w-full sm:w-auto"
+        >
           <Save className="mr-1.5 h-4 w-4 stroke-[3.5px]" /> {initialData ? 'Update' : 'Generate'}
         </Button>
       </div>

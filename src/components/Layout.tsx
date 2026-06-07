@@ -1,11 +1,41 @@
-import React from 'react';
-import { FileText, User } from 'lucide-react';
+import React, { useState } from 'react';
+import { FileText, User, Menu, X } from 'lucide-react';
 
 export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
   return (
-    <div className="min-h-screen bg-slate-50/50 flex font-sans selection:bg-primary-500 selection:text-white">
-      {/* Sidebar - Desktop */}
-      <aside className="hidden lg:flex w-64 bg-slate-950 text-white flex-col sticky top-0 h-screen shadow-xl z-50">
+    <div className="min-h-screen bg-slate-50/50 flex font-sans selection:bg-primary-500 selection:text-white flex-col lg:flex-row">
+      {/* Mobile Header */}
+      <header className="lg:hidden bg-slate-950 text-white p-4 flex items-center justify-between sticky top-0 z-[60] shadow-lg">
+        <div className="flex items-center gap-3">
+          <div className="bg-white p-1 rounded-lg shadow-lg transform -rotate-3">
+            <img src="/logo.png" alt="TechnoPixar" className="h-6 w-6 object-contain" />
+          </div>
+          <span className="text-lg font-black tracking-tighter uppercase leading-none block">Techno<span className="text-primary-500">Pixar</span></span>
+        </div>
+        <button 
+          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          className="p-2 hover:bg-slate-900 rounded-lg transition-colors"
+        >
+          {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+        </button>
+      </header>
+
+      {/* Mobile Sidebar Overlay */}
+      {isMobileMenuOpen && (
+        <div 
+          className="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-[70] lg:hidden"
+          onClick={() => setIsMobileMenuOpen(false)}
+        />
+      )}
+
+      {/* Sidebar - Desktop & Mobile */}
+      <aside className={`
+        fixed lg:sticky top-0 left-0 h-screen w-64 bg-slate-950 text-white flex-col z-[80] shadow-xl transition-transform duration-300 ease-in-out
+        ${isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full'}
+        lg:translate-x-0 lg:flex
+      `}>
         <div className="p-6 flex items-center gap-3">
           <div className="bg-white p-1.5 rounded-lg shadow-lg transform -rotate-3 hover:rotate-0 transition-transform duration-500">
             <img src="/logo.png" alt="TechnoPixar" className="h-8 w-8 object-contain" />
@@ -39,7 +69,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
       {/* Main Content */}
       <div className="flex-1 flex flex-col min-w-0 relative overflow-hidden">
         {/* Page Content */}
-        <main className="flex-1 p-6 overflow-y-auto overflow-x-hidden">
+        <main className="flex-1 p-4 sm:p-6 overflow-y-auto overflow-x-hidden">
           <div className="max-w-[1200px] mx-auto">
             {children}
           </div>
